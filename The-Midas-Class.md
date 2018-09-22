@@ -21,7 +21,6 @@ This page serves as the primary guide to the components of Midas.
 <a name="class_overview"/>
 
 ### Class Overview  
-[(Back to top)](#top)
 
 Midas is implemented as a class similar (though not identical) to Sklearn. Due to the number of hyperparameters which can be specified by a user, the procedure is broken down into model-instantiation params (i.e. the call to .\_\_init\_\_() ), data specific params (i.e. the call to .build_model() ) and training loop params (i.e. the call to .train_model() ). This is also in-part to allow for datasets to be streamed from disk, thus obviating the need to hold the whole dataset in memory for the model to be fit. Finally, there exists  a variety of ways to extract imputations, varying from a bulk generation into a list of imputed datasets to building a generator which yields an imputed dataset on each loop iteration. This order must be obeyed. Attempting to train the model before it is built will raise an error. Imputing from a non-trained model will not raise an error.
 
@@ -31,8 +30,8 @@ Midas is built to integrate solely with Pandas. This enables better indexing and
 
 <a name="vae_functionality"/>
 
+###### [(Back to Contents)](#top)
 ### A Note on VAE Functionality  
-[(Back to top)](#top)
 
 The [variational autoencoder (VAE)](https://arxiv.org/abs/1312.6114) is a modification to a conventional autoencoder which leverages variational inference to improve semi-supervised learning. Rather than encoding a vector into a compressed hidden state, the variational autoencoder maps a vector into an isotropic Gaussian distribution which can be efficiently sampled and explored. This distribution can then be sampled either independently or conditional on some input. The VAE component of Midas was added on request of a user looking to generate "new observations" as part of an inferential check. Should the VAE capability be enabled, it will be constructed between the encode and decode layers of the model.
 
@@ -40,8 +39,9 @@ Beyond generating samples based on a learned latent distribution, VAEs are also 
 
 <a name="code_ex"/>
 
+###### [(Back to Contents)](#top)
 ### Code Example
-[(Back to top)](#top)
+
 
 The standard workflow for using Midas is as follows:
 
@@ -80,8 +80,8 @@ The rest of the guide will be broken into the broad sections outlined above, fol
 ----
 <a name="guide_1"/>
 
+###### [(Back to Contents)](#top)
 ### Model Hyperparameters
-[(Back to top)](#top)
 
 ```python
 Midas(
@@ -135,8 +135,8 @@ The class constructor defines the main features of the imputation model. Each pa
 ----
 <a name="guide_2"/>
 
+###### [(Back to Contents)](#top)
 ### Match Model to Data
-[(Back to top)](#top)
 
 ```python
 Midas().build_model(
@@ -173,8 +173,8 @@ Alternatively, list(df.columns.values) will output a list of column names, which
 ----
 <a name="guide_3"/>
 
+###### [(Back to Contents)](#top)
 ### Training Hyperparameters
-[(Back to top)](#top)
 
 ```python
 Midas().train_model(
@@ -199,8 +199,8 @@ This is the standard method for optimising the model's parameters. Must be calle
 ----
 <a name="guide_4"/>
 
+###### [(Back to Contents)](#top)
 ### Imputation Generation
-[(Back to top)](#top)
 
 ```python
 Midas().generate_samples(
@@ -236,7 +236,9 @@ If a model has been pre-trained, on subsequent runs this function can be directl
 ----
 <a name="guide_5"/>
 
+###### [(Back to Contents)](#top)
 ### VAE-specific Methods
+
 ```python
 Midas().inputs_to_z(
     b_size= 256,
@@ -282,8 +284,8 @@ This method enables direct interaction with the latent space for whatever purpos
 ----
 <a name="guide_6"/>
 
+###### [(Back to Contents)](#top)
 ### Misc/Utility Functions
-[(Back to top)](#top)
 
 ```python
 Midas().overimpute(
@@ -343,3 +345,5 @@ A small helper function written to facilitate standard train/test split routines
 - **new_target:** Pandas DataFrame. Must have the same columns as the original input dataset.
 
 - **additional_data:** Pandas DataFrame (optional). Used to pass additional information into the imputation model regarding the new_target dataframe.
+
+###### [(Back to Contents)](#top)
