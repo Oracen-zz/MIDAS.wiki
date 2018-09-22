@@ -167,7 +167,7 @@ Alternatively, list(df.columns.values) will output a list of column names, which
 
 - **unsorted:** Boolean. Specifies to MIDAS that data has been pre-sorted, and indices can simply be appended to the size index.
 
-- **additional_data:** DataFrame. Any data that shoud be included in the imputation model, but is not required from the output. By passing data here, the data will neither be rearranged nor will it generate a cost function. This reduces the regularising effects of multiple loss functions, but reduces both networksize requirements and training time.
+- **additional_data:** DataFrame (optional). Any data that shoud be included in the imputation model, but is not required from the output. By passing data here, the data will neither be rearranged nor will it generate a cost function. This reduces the regularising effects of multiple loss functions, but reduces both networksize requirements and training time.
 
 - **verbose:** Boolean. Set to False to suppress messages printing to terminal.
 ----
@@ -318,3 +318,8 @@ Midas().change_imputation_target(
     additional_data= None
     )
 ```
+A small helper function written to facilitate standard train/test split routines. Realistically, imputation should be conducted on as much of the dataset as is feasible (to maximise total information), but under some circumstances it may be impossible to build a unified dataset. The only disclaimer is that, should additional_data have been passed to Midas.build_model(), a similar matching set of columns must be passed to this function.
+
+- **new_target:** Pandas DataFrame. Must have the same columns as the original input dataset.
+
+- **additional_data:** Pandas DataFrame (optional). Used to pass additional information into the imputation model regarding the new_target dataframe.
