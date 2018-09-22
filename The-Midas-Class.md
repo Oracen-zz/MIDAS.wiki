@@ -1,0 +1,37 @@
+## The Midas Class
+
+Midas is implemented as a class similar (though not identical) to Sklearn. Due to the number of hyperparameters which can be specified by a user, the procedure is broken down into model-instantiation params (i.e. the call to .\_\_init\_\_() ), data specific params (i.e. the call to .build_model() ) and training loop params (i.e. the call to .train_model() ). There are subsequently a variety of ways to extract imputations, varying from a bulk generation into a list of imputed datasets to building a generator which yields an imputed dataset on each loop iteration.
+
+Midas is built to integrate solely with Pandas. This enables better indexing and data manipulation.
+
+The standard workflow for using Midas is as follows:
+
+```python
+import pandas as pd
+from midas import Midas
+
+df = pd.read_csv('/path/to/file/containing/missing/data.csv')
+
+# Convert categorical columns, normalise data
+cats = pd.get_dummies(df['categorical_column'])
+df.drop('categorical_column', axis=1, inplace=True)
+norm_mean = df.mean()
+norm_std = df.std()
+df = df.sub(norm_mean).div(norm_std)
+df = pd.concat([df, cats], axis=1)
+
+# Build a two layer neural network with 128 units
+imputer = Midas([128, 128])
+imputer.build_model(df, categorical_columns = cats.columns)
+# Train model. Model complexity is generally assessed here before training
+# by means of the .overimpute() method
+imputer.train_model(training_epochs= 50)
+
+# Generate 5 imputations
+imputer.generate_imputations(m=5)
+
+# Conduct inference on each imputation
+for item in imputer.output_list:
+  # inference code goes here
+```
+
