@@ -10,7 +10,7 @@ This page serves as the primary guide to the components of Midas.
 [A Note on VAE Functionality](#vae_functionality)    
 [Code Example](#code_ex)  
 [Model Hyperparameters](#guide_1)  
-[Data Matching](#guide_2)  
+[Match Model to Data](#guide_2)  
 [Training Hyperparameters](#guide_3)  
 [Imputation Generation](#guide_4)  
 [VAE-specific Methods](#guide_5)  
@@ -135,7 +135,7 @@ The class constructor defines the main features of the imputation model. Each pa
 ----
 <a name="guide_2"/>
 
-### Data Matching
+### Match Model to Data
 [(Back to top)](#top)
 
 ```python
