@@ -34,7 +34,11 @@ Midas is built to integrate solely with Pandas. This enables better indexing and
 ### A Note on VAE Functionality  
 [(Back to top)](#top)
 
-The [variational autoencoder (VAE)](https://arxiv.org/abs/1312.6114) is a modification to a conventional autoencoder which leverages variational inference to improve semi-supervised learning. Rather than encoding a vector into a compressed hidden state, the variational autoencoder maps a vector into an isotropic distribution which can be efficiently sampled and explored. This distribution can then be sampled either independently or conditional on some input. The VAE component of Midas was added on request of a user looking to generate "new" observations as part of an inferential check. 
+The [variational autoencoder (VAE)](https://arxiv.org/abs/1312.6114) is a modification to a conventional autoencoder which leverages variational inference to improve semi-supervised learning. Rather than encoding a vector into a compressed hidden state, the variational autoencoder maps a vector into an isotropic distribution which can be efficiently sampled and explored. This distribution can then be sampled either independently or conditional on some input. The VAE component of Midas was added on request of a user looking to generate "new observations" as part of an inferential check.
+
+Beyond generating samples based on a learned latent distribution, VAEs are also particularly well-suited for dimensionality reduction due to yielding a robust latent representation. Finally, by 'sweeping' samples through the latent space in a non-random manner, distinct regions of covariance can be explored.
+
+Users looking to leverage this capacity are advised to familiarise themselves with VAEs before attempting to make inferences based on generated samples. [This blog post](http://kvfrans.com/variational-autoencoders-explained/) provides a good starting point, and many similar blogs (of varying technicality) have been penned for the non-expert.
 
 <a name="code_ex"/>
 
