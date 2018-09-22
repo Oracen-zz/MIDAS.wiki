@@ -1,7 +1,10 @@
+This page serves as the primary guide to the components of Midas.
+-----------------
 <a name="top"/>  
 
 #### Contents 
-[Class Overview](#class_overview)  
+[Class Overview](#class_overview)   
+[A Note on VAE Functionality](#vae_functionality)    
 [Code Example](#code_ex)  
 [Model Hyperparamers](#guide_1)  
 [Data Matching](#guide_2)  
@@ -9,6 +12,8 @@
 [Imputation Generation](#guide_4)  
 [VAE-specific Methods](#guide_5)  
 [Misc/Utility Functions](#guide_6)
+
+------------------
 
 <a name="class_overview"/>
 
@@ -20,6 +25,11 @@ Midas is implemented as a class similar (though not identical) to Sklearn. Due t
 Many hyperparameters exist for either planned expansions or debugging. These parameters are not designed for use by end-users, and will be documented in a separate page.
 
 Midas is built to integrate solely with Pandas. This enables better indexing and data manipulation.
+
+<a name="vae_functionality"/>
+
+### A Note on VAE Functionality  
+[(Back to top)](#top)
 
 <a name="code_ex"/>
 
