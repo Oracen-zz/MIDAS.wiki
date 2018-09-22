@@ -1,6 +1,8 @@
 ## The Midas Class
 
-Midas is implemented as a class similar (though not identical) to Sklearn. Due to the number of hyperparameters which can be specified by a user, the procedure is broken down into model-instantiation params (i.e. the call to .\_\_init\_\_() ), data specific params (i.e. the call to .build_model() ) and training loop params (i.e. the call to .train_model() ). There are subsequently a variety of ways to extract imputations, varying from a bulk generation into a list of imputed datasets to building a generator which yields an imputed dataset on each loop iteration.
+Midas is implemented as a class similar (though not identical) to Sklearn. Due to the number of hyperparameters which can be specified by a user, the procedure is broken down into model-instantiation params (i.e. the call to .\_\_init\_\_() ), data specific params (i.e. the call to .build_model() ) and training loop params (i.e. the call to .train_model() ). Finally, there exists  a variety of ways to extract imputations, varying from a bulk generation into a list of imputed datasets to building a generator which yields an imputed dataset on each loop iteration.
+
+Many hyperparameters exist for either planned expansions or debugging. These parameters are not designed for use by end-users, and will be documented in a separate page.
 
 Midas is built to integrate solely with Pandas. This enables better indexing and data manipulation.
 
@@ -22,7 +24,8 @@ df = pd.concat([df, cats], axis=1)
 
 # Build a two layer neural network with 128 units
 imputer = Midas([128, 128])
-imputer.build_model(df, categorical_columns = cats.columns)
+# Match data to the model
+imputer.build_model(df, categorical_columns = [cats.columns])
 # Train model. Model complexity is generally assessed here before training
 # by means of the .overimpute() method
 imputer.train_model(training_epochs= 50)
@@ -35,3 +38,4 @@ for item in imputer.output_list:
   # inference code goes here
 ```
 
+The rest of the guide will be broken into the broad sections outlined above, followed by miscellaneous methods.
