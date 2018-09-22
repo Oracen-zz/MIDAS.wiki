@@ -15,7 +15,7 @@
 ### Class Overview  
 [(Back to top)](#top)
 
-Midas is implemented as a class similar (though not identical) to Sklearn. Due to the number of hyperparameters which can be specified by a user, the procedure is broken down into model-instantiation params (i.e. the call to .\_\_init\_\_() ), data specific params (i.e. the call to .build_model() ) and training loop params (i.e. the call to .train_model() ). Finally, there exists  a variety of ways to extract imputations, varying from a bulk generation into a list of imputed datasets to building a generator which yields an imputed dataset on each loop iteration.
+Midas is implemented as a class similar (though not identical) to Sklearn. Due to the number of hyperparameters which can be specified by a user, the procedure is broken down into model-instantiation params (i.e. the call to .\_\_init\_\_() ), data specific params (i.e. the call to .build_model() ) and training loop params (i.e. the call to .train_model() ). Finally, there exists  a variety of ways to extract imputations, varying from a bulk generation into a list of imputed datasets to building a generator which yields an imputed dataset on each loop iteration. This order must be obeyed. Attempting to train the model before it is built, or generate imputations before training the model, will raise an error.
 
 Many hyperparameters exist for either planned expansions or debugging. These parameters are not designed for use by end-users, and will be documented in a separate page.
 
