@@ -1,4 +1,7 @@
+
 This page serves as the primary guide to the components of Midas.
+
+
 -----------------
 <a name="top"/>  
 
@@ -30,6 +33,8 @@ Midas is built to integrate solely with Pandas. This enables better indexing and
 
 ### A Note on VAE Functionality  
 [(Back to top)](#top)
+
+The [variational autoencoder (VAE)](https://arxiv.org/abs/1312.6114) is a modification to a conventional autoencoder which leverages variational inference to improve semi-supervised learning. Rather than encoding a vector into a compressed hidden state, the variational autoencoder maps a vector into an isotropic distribution which can be efficiently sampled and explored. This distribution can then be sampled either independently or conditional on some input. The VAE component of Midas was added on request of a user looking to generate "new" observations as part of an inferential check. 
 
 <a name="code_ex"/>
 
@@ -82,15 +87,16 @@ Midas(
     input_drop= 0.8, train_batch = 16,savepath= 'tmp/MIDAS',
     seed= None,
     output_layers= 'reversed',
-    vae_layer= False,
     individual_outputs= False,
     manual_outputs= False,
     output_structure= [16, 16, 32],
-    latent_space_size = 4,
     dropout_level = 0.5,
     weight_decay = 'default',
-    vae_alpha = 1.0,
-    act = tf.nn.elu
+    act = tf.nn.elu, 
+    # VAE specific parameters
+    vae_layer= False, 
+    latent_space_size = 4,
+    vae_alpha = 1.0
     )
 ```
 <a name="guide_2"/>
