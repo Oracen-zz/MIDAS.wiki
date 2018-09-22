@@ -1,10 +1,26 @@
-# Class Overview
+
+#### Contents 
+[Class Overview](#class_overview)  
+[Code Example](#code_ex)  
+[Model Hyperparamers](#guide_1)  
+[Data Matching](#guide_2)  
+[Training Hyperparameters](#guide_3)  
+[Imputation Generation](#guide_4)  
+[Misc/Utility Functions](#guide_5)  
+
+<a name="class_overview"/>
+
+### Class Overview
 
 Midas is implemented as a class similar (though not identical) to Sklearn. Due to the number of hyperparameters which can be specified by a user, the procedure is broken down into model-instantiation params (i.e. the call to .\_\_init\_\_() ), data specific params (i.e. the call to .build_model() ) and training loop params (i.e. the call to .train_model() ). Finally, there exists  a variety of ways to extract imputations, varying from a bulk generation into a list of imputed datasets to building a generator which yields an imputed dataset on each loop iteration.
 
 Many hyperparameters exist for either planned expansions or debugging. These parameters are not designed for use by end-users, and will be documented in a separate page.
 
 Midas is built to integrate solely with Pandas. This enables better indexing and data manipulation.
+
+<a name="code_ex"/>
+
+### Code Example
 
 The standard workflow for using Midas is as follows:
 
@@ -40,8 +56,22 @@ for item in imputer.output_list:
 
 The rest of the guide will be broken into the broad sections outlined above, followed by miscellaneous methods.
 
-# Model Hyperparamers
-# Data Matching
-# Training Hyperparameters
-# Imputation Generation Hyperparameters
-# Misc/Utility Functions
+<a name="guide_1"/>
+
+### Model Hyperparamers
+
+<a name="guide_2"/>
+
+### Data Matching
+
+<a name="guide_3"/>
+
+### Training Hyperparameters
+
+<a name="guide_4"/>
+
+### Imputation Generation
+
+<a name="guide_5"/>
+
+### Misc/Utility Functions
