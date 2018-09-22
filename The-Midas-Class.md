@@ -9,7 +9,7 @@ This page serves as the primary guide to the components of Midas.
 [Class Overview](#class_overview)   
 [A Note on VAE Functionality](#vae_functionality)    
 [Code Example](#code_ex)  
-[Model Hyperparamers](#guide_1)  
+[Model Hyperparameters](#guide_1)  
 [Data Matching](#guide_2)  
 [Training Hyperparameters](#guide_3)  
 [Imputation Generation](#guide_4)  
@@ -34,11 +34,9 @@ Midas is built to integrate solely with Pandas. This enables better indexing and
 ### A Note on VAE Functionality  
 [(Back to top)](#top)
 
-The [variational autoencoder (VAE)](https://arxiv.org/abs/1312.6114) is a modification to a conventional autoencoder which leverages variational inference to improve semi-supervised learning. Rather than encoding a vector into a compressed hidden state, the variational autoencoder maps a vector into an isotropic distribution which can be efficiently sampled and explored. This distribution can then be sampled either independently or conditional on some input. The VAE component of Midas was added on request of a user looking to generate "new observations" as part of an inferential check.
+The [variational autoencoder (VAE)](https://arxiv.org/abs/1312.6114) is a modification to a conventional autoencoder which leverages variational inference to improve semi-supervised learning. Rather than encoding a vector into a compressed hidden state, the variational autoencoder maps a vector into an isotropic Gaussian distribution which can be efficiently sampled and explored. This distribution can then be sampled either independently or conditional on some input. The VAE component of Midas was added on request of a user looking to generate "new observations" as part of an inferential check. Should the VAE capability be enabled, it will be constructed between the encode and decode layers of the model.
 
-Beyond generating samples based on a learned latent distribution, VAEs are also particularly well-suited for dimensionality reduction due to yielding a robust latent representation. Finally, by 'sweeping' samples through the latent space in a non-random manner, distinct regions of covariance can be explored.
-
-Users looking to leverage this capacity are advised to familiarise themselves with VAEs before attempting to make inferences based on generated samples. [This blog post](http://kvfrans.com/variational-autoencoders-explained/) provides a good starting point, and many similar blogs (of varying technicality) have been penned for the non-expert.
+Beyond generating samples based on a learned latent distribution, VAEs are also particularly well-suited for dimensionality reduction due to yielding a robust latent representation. Finally, by 'sweeping' samples through the latent space in a non-random manner, distinct regions of covariance can be explored. Users looking to leverage this capacity are advised to familiarise themselves with VAEs before attempting to make inferences based on generated samples. [This blog post](http://kvfrans.com/variational-autoencoders-explained/) provides a good starting point, and many similar blogs (of varying technicality) have been penned for the non-expert.
 
 <a name="code_ex"/>
 
@@ -62,7 +60,7 @@ df = df.sub(norm_mean).div(norm_std)
 df = pd.concat([df, cats], axis=1)
 
 # Build a two layer neural network with 128 units
-imputer = Midas([128, 128])
+imputer = Midas([128])
 # Match data to the model
 imputer.build_model(df, categorical_columns = [cats.columns])
 # Train model. Model complexity is generally assessed here before training
@@ -106,7 +104,7 @@ Midas(
 
 The class constructor defines the main features of the imputation model. Each parameter will be defined, then followed by a tuning tip.
 
-- **layer_structure:** List of integers. Specifies the pattern by which the model construction methods will instantiate a neural network. Under the default output layer settings, the output layers also follow this pattern but in reverse. For reference, the default layer structure is a six-layer network, with each layer containing 256 units. Larger networks can learn more complex representations of data, but also require longer and longer training times. Due to the large degree of regularisation used by MIDAS, making a model "too big" is less of a problem than making it "too small". If training time is relatively quick, but you want improved performance, try increasing the size of the layers or, as an alternative, add more layers. (More layers generally corresponds to learning more complex relationships.) As a rule of thumb, I keep the layers to powers of two - not only does this narrow my range of potential size values to search through, but apparently also helps with network assignment to memory.
+- **layer_structure:** List of integers. Specifies the pattern by which the model construction methods will instantiate a neural network. The ordering defined in this list will specify the shape of the input 'encode' layers. Under the default output layer settings, the output 'decode' layers also follow this pattern but in reverse. For reference, the default layer structure is a six-layer network, with each layer containing 256 units. Larger networks can learn more complex representations of data, but also require longer and longer training times. Due to the large degree of regularisation used by MIDAS, making a model "too big" is less of a problem than making it "too small". If training time is relatively quick, but you want improved performance, try increasing the size of the layers or, as an alternative, add more layers. (More layers generally corresponds to learning more complex relationships.) As a rule of thumb, I keep the layers to powers of two - not only does this narrow my range of potential size values to search through, but apparently also helps with network assignment to memory.
 
 - **learn_rate:** Float. This specifies the default learning rate behaviour for the training stage. In general, larger numbers will give faster training, smaller numbers more accurate results. If a cost is exploding (ie. increasing rather than decreasing), then the first solution tried ought to be reducing the learning rate.
 
@@ -122,7 +120,17 @@ The class constructor defines the main features of the imputation model. Each pa
 
 - **dropout_level:** Float between 0 and 1. In general, this parameter need not be modified. Much research suggests that 0.5 is the optimal number for a dropout scheme used as it is here. If the dataset is particularly small, however, perhaps reducing the dropout to around 0.8 will enable a better fit.
 
--**weight_decay:** 'default' or float. The regularization term for the Adam-compatible weight penalty. This term penalises the squared magnitude of weights, thus helping the function defined by the model to remain a smooth curve. 'Default' is a strong penalty at 1/number_of_samples. Generally, numbers around 1e-5 give good results.
+- **weight_decay:** 'default' or float. The regularization term for the Adam-compatible weight penalty. This term penalises the squared magnitude of weights, thus helping the function defined by the model to remain a smooth curve. 'Default' is a strong penalty at 1/number_of_samples. Generally, numbers around 1e-5 give good results.
+
+- **act:** Tensorflow activation function. Most users should not modify this term unless they have a specific effect they are hoping to achieve. Per Gal, this is analogous to the covariance function of a deep GP, defining how variance should behave as the model function travels beyond the range of the data. tf.identity renders the DAE linear, tf.nn.relu is another popular activation function.
+
+#### VAE specific parameters:
+
+- **vae_layer:** Boolean. Determines whether or not the model will encode into an explicit distribution. See the above section for further details concerning what this entails.
+
+- **latent_space_size:** Integer. The number of dimensions that the isotropic Gaussian in the centre will possess. The greater the number, the more information can be encoded into the latent space, but the greater the chance of overfitting.
+
+- **vae_alpha:** Float. The strength of the penalty used to encode the inputs into the isotropic Gaussian. Serves as a regularisation term. Should model performance prove limited, it is generally advisable to increase the latent dimensionality rather than decrease vae_alpha.
 
 ----
 <a name="guide_2"/>
