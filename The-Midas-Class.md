@@ -243,6 +243,14 @@ Midas().inputs_to_z(
     verbose= True
     )
 ```
+Encodes the imputation target dataframe into the VAE latent space, then returns the parameterisation (mu and sigma) of each sample from within that space. These values can then analysed for clusters, uncertainty, etc. or passed into a tool such as t-SNE for visualisation.
+
+- **b_size:** Integer. Number of data entries to process at once. For managing wider datasets, smaller numbers may be required.
+
+- **verbose:** Boolean. Prints out messages.
+
+Returns: x_mu, x_log_sigma
+
 
 ```python
 Midas().sample_from_z(
@@ -250,6 +258,11 @@ Midas().sample_from_z(
     verbose= True
     )
 ```
+Takes sample_size draws from a Normal distribution and de-transforms these points, effectively creating new synthetic observations. These are primarily of interest for the purpose of posterior predictive checks, given VI's tendency to underestimate variance. This function enables the "generative" aspect of a VAE.
+
+- **sample_size:** Integer. Number of datapoints to sample from within the latent space.
+
+- **verbose:** Boolean. Prints out messages.
 
 ```python
 Midas().transform_from_z(
@@ -258,6 +271,13 @@ Midas().transform_from_z(
     verbose= True
     )
 ```
+This method enables direct interaction with the latent space for whatever purpose the user can imagine. 
+
+- **data:** Pandas DataFrame or numpy array of width latent_space_size. These numbers can be sampled from some distribution, or can be structured so as to sweep through the latent space.
+
+- **b_size:** Integer. Number of data entries to process at once. For managing wider datasets, smaller numbers may be required.
+
+- **verbose:** Boolean. Prints out messages.
 
 ----
 <a name="guide_6"/>
