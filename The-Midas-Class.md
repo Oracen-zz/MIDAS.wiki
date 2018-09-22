@@ -7,7 +7,8 @@
 [Data Matching](#guide_2)  
 [Training Hyperparameters](#guide_3)  
 [Imputation Generation](#guide_4)  
-[Misc/Utility Functions](#guide_5)  
+[VAE-specific Methods](#guide_5)  
+[Misc/Utility Functions](#guide_6)
 
 <a name="class_overview"/>
 
@@ -63,6 +64,7 @@ The rest of the guide will be broken into the broad sections outlined above, fol
 
 ### Model Hyperparamers
 [(Back to top)](#top)
+
 ```python
 Midas(
     layer_structure= [256, 256, 256],
@@ -79,24 +81,112 @@ Midas(
     weight_decay = 'default',
     vae_alpha = 1.0,
     act = tf.nn.elu
-)
+    )
 ```
 <a name="guide_2"/>
 
 ### Data Matching
 [(Back to top)](#top)
 
+```python
+Midas().build_model(
+    imputation_target,
+    categorical_columns= None,
+    softmax_columns= None,
+    unsorted= True,
+    additional_data = None,
+    verbose= True,
+    )
+```
+
 <a name="guide_3"/>
 
 ### Training Hyperparameters
 [(Back to top)](#top)
+
+```python
+Midas().train_model(
+    training_epochs= 100,
+    verbose= True,
+    verbosity_ival= 1,
+    excessive= False
+    )
+```
 
 <a name="guide_4"/>
 
 ### Imputation Generation
 [(Back to top)](#top)
 
+```python
+Midas().generate_samples(
+    m= 50,
+    verbose= True
+    )
+Midas().yield_samples(
+    m= 50,
+    verbose= True
+    )
+Midas().batch_generate_samples(
+    m= 50,
+    b_size= 256,
+    verbose= True
+    )
+Midas().batch_yield_samples(
+    m= 50,
+    b_size= 256,
+    verbose= True
+    )
+```
+
 <a name="guide_5"/>
+
+### VAE-specific Methods
+```python
+Midas().inputs_to_z(
+    b_size= 256,
+    verbose= True
+    )
+```
+
+```python
+Midas().sample_from_z(
+    sample_size= 256,
+    verbose= True
+    )
+```
+
+```python
+Midas().transform_from_z(
+    data,
+    b_size= 256,
+    verbose= True
+    )
+```
+
+<a name="guide_6"/>
 
 ### Misc/Utility Functions
 [(Back to top)](#top)
+
+```python
+Midas().overimpute(
+    spikein = 0.1,
+    training_epochs= 100,
+    report_ival = 10,
+    report_samples = 32,
+    plot_all= True,
+    verbose= True,
+    verbosity_ival= 1,
+    spike_seed= 42,
+    cont_kdes = False,
+    excessive= False
+    )
+```
+
+```python
+Midas().change_imputation_target(
+    new_target,
+    additional_data= None
+    )
+```
