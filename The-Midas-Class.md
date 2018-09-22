@@ -1,3 +1,4 @@
+<a name="top"/>  
 
 #### Contents 
 [Class Overview](#class_overview)  
@@ -10,7 +11,8 @@
 
 <a name="class_overview"/>
 
-### Class Overview
+### Class Overview  
+[(Back to top)](#top)
 
 Midas is implemented as a class similar (though not identical) to Sklearn. Due to the number of hyperparameters which can be specified by a user, the procedure is broken down into model-instantiation params (i.e. the call to .\_\_init\_\_() ), data specific params (i.e. the call to .build_model() ) and training loop params (i.e. the call to .train_model() ). Finally, there exists  a variety of ways to extract imputations, varying from a bulk generation into a list of imputed datasets to building a generator which yields an imputed dataset on each loop iteration.
 
@@ -21,6 +23,7 @@ Midas is built to integrate solely with Pandas. This enables better indexing and
 <a name="code_ex"/>
 
 ### Code Example
+[(Back to top)](#top)
 
 The standard workflow for using Midas is as follows:
 
@@ -59,19 +62,41 @@ The rest of the guide will be broken into the broad sections outlined above, fol
 <a name="guide_1"/>
 
 ### Model Hyperparamers
-
+[(Back to top)](#top)
+```python
+Midas(
+    layer_structure= [256, 256, 256],
+    learn_rate= 1e-4,
+    input_drop= 0.8, train_batch = 16,savepath= 'tmp/MIDAS',
+    seed= None,
+    output_layers= 'reversed',
+    vae_layer= False,
+    individual_outputs= False,
+    manual_outputs= False,
+    output_structure= [16, 16, 32],
+    latent_space_size = 4,
+    dropout_level = 0.5,
+    weight_decay = 'default',
+    vae_alpha = 1.0,
+    act = tf.nn.elu
+)
+```
 <a name="guide_2"/>
 
 ### Data Matching
+[(Back to top)](#top)
 
 <a name="guide_3"/>
 
 ### Training Hyperparameters
+[(Back to top)](#top)
 
 <a name="guide_4"/>
 
 ### Imputation Generation
+[(Back to top)](#top)
 
 <a name="guide_5"/>
 
 ### Misc/Utility Functions
+[(Back to top)](#top)
